@@ -438,7 +438,7 @@ giLikelihood <- function(inferCNV, recompute = TRUE, distros = c(1, 10),
             max = distros[2])
         if (max(null_fit$mu) >= max(results_fit$mu)) {
             cdf <- n1platform:::aecdf(inferCNV$gisnull)
-            p <- cdf(inferCNV$gis, alternative = "greater")$p.value %>%
+            p <- cdf(inferCNV$gis, alternative = "greater")$p.value |>
                 p.adjust(method = adjust)
             inferCNV[["gi_likelihood"]] <- n1platform:::sigT(-log10(p),
                 slope = 2, inflection = -log10(pval))
